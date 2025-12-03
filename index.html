@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Estimation Machine</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+        <h2>Weight Estimation Machine</h2>
+
+        <label>Length (cm)</label>
+        <input type="number" id="length">
+
+        <label>Width (cm)</label>
+        <input type="number" id="width">
+
+        <label>Height (cm)</label>
+        <input type="number" id="height">
+
+        <label>Material Type</label>
+        <select id="material">
+            <option value="950">Plastic (950 kg/m³)</option>
+            <option value="750">Wood (750 kg/m³)</option>
+            <option value="7850">Steel (7850 kg/m³)</option>
+            <option value="2700">Aluminum (2700 kg/m³)</option>
+            <option value="1000">Water (1000 kg/m³)</option>
+        </select>
+
+        <button onclick="calculateWeight()">Estimate Weight</button>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+    function calculateWeight() {
+        let L = document.getElementById("length").value;
+        let W = document.getElementById("width").value;
+        let H = document.getElementById("height").value;
+        let density = document.getElementById("material").value;
+
+        if (L == "" || W == "" || H == "") {
+            document.getElementById("output").innerHTML = "Please enter all values.";
+            return;
+        }
+
+        // Convert cm to meters
+        let Lm = L / 100;
+        let Wm = W / 100;
+        let Hm = H / 100;
+
+        // Volume (m³)
+        let volume = Lm * Wm * Hm;
+
+        // Weight = (Volume × Density) / 2
+        let weight = (volume * density) / 2;
+
+        document.getElementById("output").innerHTML =
+            "Estimated Weight: <br><br><b>" + weight.toFixed(2) + " kg</b>";
+    }
+</script>
+
+</body>
+</html>
